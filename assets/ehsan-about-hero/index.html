@@ -18,10 +18,10 @@ body{font-family:Inter,Arial,sans-serif}
  font-family:"Anton","DejaVu Sans Condensed",Impact,"Arial Narrow",sans-serif;font-weight:800;font-size:clamp(44px,15vw,340px);
  line-height:.82;letter-spacing:.035em;white-space:nowrap;user-select:none;pointer-events:none;
  background:linear-gradient(180deg,
-  color-mix(in srgb,#b2b2b2 calc((1 - var(--reveal))*85%),#e0203d calc(var(--reveal)*100%)) 4%,
-  color-mix(in srgb,#727272 calc((1 - var(--reveal))*85%),#9e1931 calc(var(--reveal)*100%)) 47%,
-  rgba(50,50,50,0) 98%);
- -webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9;
+  color-mix(in srgb,#f0eeec calc((1 - var(--reveal))*100%),#e0203d calc(var(--reveal)*100%)) 4%,
+  color-mix(in srgb,#a8a6a6 calc((1 - var(--reveal))*100%),#9e1931 calc(var(--reveal)*100%)) 47%,
+  rgba(90,90,90,.35) 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;opacity:1;
  transform:translateY(-12vh);filter:drop-shadow(0 0 18px rgba(255,255,255,.035))}
 #banner-dim{position:absolute;z-index:1;inset:0;pointer-events:none;
  background:radial-gradient(ellipse 37% 60% at 50% 53%,rgba(0,0,0,.5) 0%,rgba(0,0,0,.2) 55%,transparent 100%)}
@@ -43,8 +43,8 @@ body{font-family:Inter,Arial,sans-serif}
  letter-spacing:.22em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(9px);
  transition:background .35s,border-color .35s,color .35s,transform .75s cubic-bezier(.22,1,.36,1),scale .35s}
 #stage.ready #revealButton{opacity:1;pointer-events:auto;animation:revealPop .68s cubic-bezier(.22,1,.36,1) both}
-#stage.button-corner #revealButton{left:50%;top:50%;right:auto;bottom:auto;transform:translate(calc(50vw - 100% - 18px),calc(-50vh + 18px));opacity:1;scale:1}
-#stage.button-corner #revealButton:hover{transform:translate(calc(50vw - 100% - 18px),calc(-50vh + 16px))}
+#stage.button-corner #revealButton{left:50%;top:50%;right:auto;bottom:auto;transform:translate(calc(50vw - 100% - 18px),calc(50vh - 100% - 18px));opacity:1;scale:1}
+#stage.button-corner #revealButton:hover{transform:translate(calc(50vw - 100% - 18px),calc(50vh - 100% - 20px))}
 #revealButton:hover{background:rgba(150,8,28,.25);border-color:rgba(224,36,57,.8);transform:translate(-50%,-50%) scale(1.04)}
 @keyframes revealPop{0%{opacity:0;scale:.55}72%{opacity:1;scale:1.08}100%{opacity:1;scale:1}}
 #loader{position:absolute;z-index:20;inset:0;display:flex;align-items:center;justify-content:center;
@@ -56,7 +56,7 @@ body{font-family:Inter,Arial,sans-serif}
  border-top-color:#a20b21;border-right-color:rgba(162,11,33,.55);transform:rotate(-45deg);animation:ringPulse 1.6s linear infinite}
 @keyframes ringPulse{to{transform:rotate(315deg)}}
 #loadPercent{font:400 11px/1 Inter,Arial,sans-serif;letter-spacing:.12em;color:#d5b2b6;font-variant-numeric:tabular-nums}
-@media(max-width:700px){#banner{font-size:15vw;transform:translateY(-38vh)}#revealButton{bottom:auto}}
+@media(max-width:700px){#banner{font-size:17vw;transform:translateY(-39vh)}#revealButton{bottom:auto}}
 </style>
 </head>
 <body>
@@ -188,7 +188,7 @@ void main(){
  float down=1.0-yNorm;
  vReveal=smoothstep(down-.045,down+.045,uReveal);
  p.z*=1.0-vReveal*.96;
- float scale=min(.70*uViewport.y/768.0,1.55*uViewport.x/1376.0);
+ float scale=min(.70*uViewport.y/768.0,1.25*uViewport.x/1376.0);
  vec2 ndc=vec2(p.x*scale/(uViewport.x*.5),p.y*scale/(uViewport.y*.5));
  gl_Position=vec4(ndc,0.0,1.0);
  gl_PointSize=(1.6+aRandom*1.7)*uDpr*(.9+.1*a)*(1.0-vReveal*.45);
@@ -248,7 +248,7 @@ function renderFallback(now){
  const ctx=fallbackCtx;
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
  if(!fallbackHead||!fallbackBody)return;
- const scale=Math.min(.70*height/768,1.55*width/1376),dw=1376*scale,dh=768*scale,x0=(width-dw)/2,y0=(height-dh)/2;
+ const scale=Math.min(.70*height/768,1.25*width/1376),dw=1376*scale,dh=768*scale,x0=(width-dw)/2,y0=(height-dh)/2;
  const alpha=assemblyProgress*(1-revealProgress);
  ctx.globalAlpha=alpha;ctx.drawImage(fallbackBody,x0,y0,dw,dh);
  ctx.save();
@@ -310,7 +310,7 @@ function resize(){
 function drawPhotoReveal(progress){
  const ctx=revealCtx;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
  if(progress<=0.001)return;
- const scale=Math.min(.70*height/768,1.55*width/1376);
+ const scale=Math.min(.70*height/768,1.25*width/1376);
  const dw=1376*scale,dh=768*scale,x0=(width-dw)/2,y0=(height-dh)/2;
  if(progress>=.999){ctx.drawImage(photoImg,x0,y0,dw,dh);return;}
  const step=Math.max(9.0,13.0*scale),cols=Math.ceil(dw/step)+2,rows=Math.ceil(dh/step)+2;
@@ -349,14 +349,14 @@ function drawDust(t){
 }
 function updateReveal(now){
  if(state==='revealing'){
-  const settle=430;
+  const settle=150;
   const elapsed=now-transitionStart;
   headYaw+=(0-headYaw)*.13;headPitch+=(0-headPitch)*.13;
   if(elapsed<settle){revealProgress=0;}
-  else{revealProgress=clamp((elapsed-settle)/3600);if(revealProgress>=1){state='revealed';revealProgress=1;button.textContent='Back to dots';$('stage').classList.add('revealed');}}
+  else{revealProgress=clamp((elapsed-settle)/1600);if(revealProgress>=1){state='revealed';revealProgress=1;button.textContent='Back to dots';$('stage').classList.add('revealed');}}
  }else if(state==='reversing'){
   const elapsed=now-transitionStart;
-  revealProgress=1-clamp(elapsed/3600);
+  revealProgress=1-clamp(elapsed/1400);
   if(revealProgress<=0){state='idle';revealProgress=0;button.textContent='Reveal';hasMoved=false;$('stage').classList.remove('revealed');$('stage').classList.remove('button-corner');}
  }
  banner.style.setProperty('--reveal',String(revealProgress));
